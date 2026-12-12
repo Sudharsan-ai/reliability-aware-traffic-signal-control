@@ -1,0 +1,8 @@
+scenario,baseline_avg_wait_s,baseline_avg_queue,baseline_throughput_vph,baseline_continuity_pct,rats_avg_wait_s,rats_avg_queue,rats_throughput_vph,rats_continuity_pct,fallback_rate_pct,recovery_s,decision_latency_ms,name
+S1,29.28,2.75,1157.06,100.0,29.12,2.73,1139.89,100.0,0.0,0.0,1.57,Normal daylight
+S2,28.71,2.69,1107.62,100.0,24.94,2.34,1172.68,100.0,43.33,8.0,1.56,Low light
+S3,37.8,3.54,1027.59,100.0,27.99,2.62,1126.3,100.0,40.83,2.0,1.53,Blur and glare
+S4,40.64,3.81,1019.23,100.0,30.47,2.86,1118.59,100.0,32.92,7.0,1.49,Temporary obstruction
+S5,29.43,2.76,1039.42,70.0,29.45,2.76,1113.54,100.0,31.25,3.0,1.04,Camera disconnection
+S6,32.47,3.11,1063.17,85.0,31.86,3.06,1167.67,100.0,16.25,3.0,1.27,Sudden traffic surge
+S7,28.23,2.65,1086.27,85.0,27.35,2.56,1162.96,100.0,51.25,3.0,1.27,Combined degradation

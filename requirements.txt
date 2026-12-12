@@ -1,0 +1,7 @@
+numpy
+opencv-python
+pyyaml
+pandas
+matplotlib
+ultralytics      # YOLO (you already have it)
+pytest

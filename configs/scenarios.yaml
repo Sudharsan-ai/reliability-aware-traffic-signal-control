@@ -1,0 +1,8 @@
+# Event windows are fractions (0-1) of the run. Types: brightness, blur, glare, block, drop, surge
+S1: {name: Normal daylight, events: []}
+S2: {name: Low light, events: [{type: brightness, start: 0.30, end: 0.70, factor: 0.18}]}
+S3: {name: Blur and glare, events: [{type: blur, start: 0.30, end: 0.70, k: 21}, {type: glare, start: 0.30, end: 0.70, strength: 0.9}]}
+S4: {name: Temporary obstruction, events: [{type: block, start: 0.30, end: 0.60, frac: 0.6}]}
+S5: {name: Camera disconnection, events: [{type: drop, start: 0.35, end: 0.65}]}
+S6: {name: Sudden traffic surge, events: [{type: surge, start: 0.40, end: 0.60, approach: N, factor: 3.0}, {type: drop, start: 0.45, end: 0.60}]}
+S7: {name: Combined degradation, events: [{type: brightness, start: 0.20, end: 0.60, factor: 0.35}, {type: blur, start: 0.30, end: 0.70, k: 15}, {type: drop, start: 0.55, end: 0.70}]}

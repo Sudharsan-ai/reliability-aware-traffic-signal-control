@@ -1,0 +1,60 @@
+# ---- Reliability / mode logic (Section 3.2 of the report) ----
+tau_high: 0.85        # R >= tau_high  -> NORMAL
+tau_low: 0.50         # R <  tau_low   -> FALLBACK
+M: 3                  # consecutive reliable cycles needed to return to NORMAL (hysteresis)
+lambda: 0.95          # fallback decay per decision cycle toward long-run mean
+T_out: 3.0            # s without a valid frame -> immediate FALLBACK (hard rule)
+weights:              # w_k, must sum to 1
+  confidence: 0.20
+  stability: 0.15
+  anomaly: 0.15
+  quality: 0.25
+  temporal: 0.10
+  availability: 0.15
+
+# ---- Indicator parameters ----
+indicators:
+  min_score: 0.25          # ignore boxes below this when averaging confidence
+  conf_lo: 0.30            # mean conf mapped 0 ...
+  conf_hi: 0.70            # ... to 1
+  match_iou: 0.10          # box match IoU (or centre-distance below)
+  match_dist: 0.08         # fraction of frame diagonal
+  stab_ref: 0.55           # matched fraction regarded as "fully stable"
+  anomaly_window: 10
+  anomaly_flag: 0.60       # |count-median|/max(median,3) above this -> hard-rule flag
+  anomaly_min_abs: 3       # ...and absolute jump at least this many vehicles
+  bright_ok: [55, 195]     # mean gray level considered fine
+  blur_ref: 60.0           # Laplacian variance regarded as sharp
+  temporal_alpha: 0.2      # EMA factor for demand history
+
+# ---- Signal controller (M6) ----
+G_min: 6
+G_max: 25
+yellow: 2                # clearance time between phases (s)
+W_max: 70                # max seconds an approach may wait before forced service
+alpha_green: 1.5         # green seconds added per unit of effective demand
+wait_gain: 0.05          # demand-equivalent added per second of waiting when vision is not trusted
+gdc_gain: 1.0            # Green Denial Counter weight
+sat_flow: 0.5            # vehicles / s discharged during green
+arrival_gain: 0.02       # veh/s per unit of reference demand (overridden by auto-calibration)
+target_utilisation: 0.75 # used by auto-calibration in run_scenarios.py
+
+# ---- Detection / traffic state ----
+detector:
+  weights: models/yolov8n.pt
+  imgsz: 640
+  min_conf: 0.20
+  classes: [2, 3, 5, 7]            # COCO: car, motorcycle, bus, truck
+pce: {2: 1.0, 3: 0.5, 5: 2.5, 7: 2.5}
+# One zone per approach: [x1, y1, x2, y2] normalised. Default = 2x2 grid of the frame.
+zones:
+  N: [0.0, 0.0, 0.5, 0.5]
+  E: [0.5, 0.0, 1.0, 0.5]
+  S: [0.5, 0.5, 1.0, 1.0]
+  W: [0.0, 0.5, 0.5, 1.0]
+
+# ---- Run settings ----
+frame_width: 640
+stride: 5          # use every n-th video frame as one decision cycle
+ticks: 240         # decision cycles per scenario (1 cycle = 1 simulated second)
+seed: 7
