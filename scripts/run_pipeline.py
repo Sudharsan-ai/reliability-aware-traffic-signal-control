@@ -29,7 +29,7 @@ def main():
     if a.show and not a.scenario:
         if mode == "synthetic":
             sc = SyntheticScene(cfg["frame_width"], int(cfg["frame_width"] * 9 / 16), cfg["seed"])
-            stream = iter(sc.next, None)
+            stream = (sc.next() for _ in range(cfg["ticks"]))
         else:
             src = int(a.video) if str(a.video).isdigit() else a.video
             stream = frame_stream(src, cfg["stride"], cfg["frame_width"])
